@@ -1,0 +1,99 @@
+# BTP Project Configuration - MobileNetV3 + DeiT-Tiny Model
+# Interpretable Gesture Recognition
+
+model_name: "mobilenet_deit"  # Identifier for this model
+
+# Dataset Configuration
+data:
+  root_dir: "DATA/DATA/asl_alphabet_train"
+  test_dir: "DATA/DATA/asl_alphabet_test"
+  image_size: 128
+  num_classes: 29
+  train_split: 0.8
+  val_split: 0.2
+  num_workers: 2
+  pin_memory: false
+  subset_size: 5000
+
+# Model Configuration - MobileNetV3 + DeiT
+model:
+  architecture: "mobilenet_deit"  # Model type
+  mobilenet:
+    variant: "mobilenetv3_large_100"
+    pretrained: true
+    freeze_layers: 0
+  deit:
+    variant: "deit_tiny_patch16_224"
+    pretrained: true
+    freeze_layers: 0
+  fusion:
+    method: "concatenate"
+    embedding_dim: 512
+    dropout: 0.3
+
+# Training Configuration
+training:
+  batch_size: 64
+  epochs: 1
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 0
+  gradient_clip: 1.0
+  mixed_precision: true
+  save_every: 1
+  eval_every: 1
+
+# Loss Configuration
+loss:
+  type: "cross_entropy"
+  label_smoothing: 0.1
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+
+# Augmentation Configuration
+augmentation:
+  train:
+    random_resized_crop: true
+    horizontal_flip: true
+    vertical_flip: false
+    rotation_degrees: 15
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.1
+    random_erasing: 0.25
+    mixup_alpha: 0.2
+    cutmix_alpha: 1.0
+  test:
+    center_crop: true
+
+# Clustering and XAI removed per updated scope
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "confusion_matrix"
+  compute_embeddings: false
+  tsne_visualization: false
+  save_predictions: true
+
+# Logging Configuration
+logging:
+  use_tensorboard: false
+  use_wandb: false
+  log_dir: "logs"
+  save_dir: "checkpoints"
+  experiment_name: "mobilenet_deit_gesture"
+  
+# Hardware Configuration
+hardware:
+  device: "cpu"
+  gpu_ids: [0]
+  seed: 42
