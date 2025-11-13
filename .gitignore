@@ -60,6 +60,7 @@ DATA/DATA/asl_alphabet_test/**/*.jpg
 DATA/DATA/asl_alphabet_test/**/*.png
 DATA/*.h5
 DATA/*.png
+/DATA
 
 # Tensorboard
 runs/
